@@ -1,0 +1,14 @@
+*.vmdk
+*.vmem
+*.vmsn
+*.nvram
+*.vmss
+*.vmx
+*.evtx
+*.pfx
+*.pem
+*.key
+.env
+.DS_Store
+Thumbs.db
+private-evidence/
