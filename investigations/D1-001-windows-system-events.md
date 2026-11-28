@@ -24,8 +24,13 @@ These records do **not** show an attacker, a security alert, an infection or an 
 
 ## Evidence
 
-- [D1-03 — first five System events](../evidence/day-01/D1-03_system_event_summary.png)
-- [D1-04 — event descriptions](../evidence/day-01/D1-04_system_event_details.png)
+**D1-03 — Windows System log — five recent events**
+
+![Windows System log — five recent events](../evidence/day-01/D1-03_system_event_summary.png)
+
+**D1-04 — Windows System log — expanded driver messages**
+
+![Windows System log — expanded driver messages](../evidence/day-01/D1-04_system_event_details.png)
 
 ## Limitation
 Only five System log records from the host were examined. This limited review cannot establish an all-clear for the rest of the machine or the network.

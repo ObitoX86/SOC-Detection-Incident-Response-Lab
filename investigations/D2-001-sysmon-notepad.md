@@ -28,12 +28,29 @@ The screenshots show process creation auditing moved from **No Auditing** to **S
 
 ## Evidence
 
-- [Logon audit verification](../evidence/day-02/D2-05_logon_audit_verified.png)
-- [Process Creation audit before/after](../evidence/day-02/D2-06_process_creation_audit.png)
-- [Built-in Sysmon feature enabled](../evidence/day-02/D2-08_sysmon_feature_enabled.png)
-- [Sysmon service running](../evidence/day-02/D2-09_sysmon_service_running.png)
-- [Event ID 1 with local account/machine strings redacted](../evidence/day-02/D2-10_sysmon_event_1_notepad_redacted.png)
-- [Final UK time zone and clock display](../evidence/day-02/D2-13_timezone_and_clock_corrected.png)
+**D2-05 — Logon auditing — Success and Failure verified**
+
+![Logon auditing — Success and Failure verified](../evidence/day-02/D2-05_logon_audit_verified.png)
+
+**D2-06 — Process Creation auditing — before and after**
+
+![Process Creation auditing — before and after](../evidence/day-02/D2-06_process_creation_audit.png)
+
+**D2-08 — Built-in Sysmon optional feature — Enabled**
+
+![Built-in Sysmon optional feature — Enabled](../evidence/day-02/D2-08_sysmon_feature_enabled.png)
+
+**D2-09 — Sysmon installation and Running service**
+
+![Sysmon installation and Running service](../evidence/day-02/D2-09_sysmon_service_running.png)
+
+**D2-10 — Sysmon Event ID 1 — benign Notepad launch (identity redacted; pre-clock correction)**
+
+![Sysmon Event ID 1 — benign Notepad launch (identity redacted; pre-clock correction)](../evidence/day-02/D2-10_sysmon_event_1_notepad_redacted.png)
+
+**D2-13 — UK time zone and corrected VM clock display**
+
+![UK time zone and corrected VM clock display](../evidence/day-02/D2-13_timezone_and_clock_corrected.png)
 
 ## Limitations
 

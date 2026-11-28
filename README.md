@@ -46,6 +46,14 @@ Later, separate learning environments:
 - Examining messages found **no evidence sufficient to establish a security incident in these five records**. This does not prove the wider host was free of threats.
 - **No attack was simulated and no SIEM alert occurred.** See [Day 1 case note](investigations/D1-001-windows-system-events.md).
 
+**D1-03 — Windows System log — five recent events**
+
+![Windows System log — five recent events](evidence/day-01/D1-03_system_event_summary.png)
+
+**D1-04 — Windows System log — expanded driver messages**
+
+![Windows System log — expanded driver messages](evidence/day-01/D1-04_system_event_details.png)
+
 ### Day 2 — Windows telemetry verification
 - In the dedicated `SOC-WIN11` VM, Logon auditing was verified as `Success and Failure` (already enabled at first check).
 - Process Creation auditing changed from `No Auditing` to `Success`.
@@ -53,6 +61,30 @@ Later, separate learning environments:
 - Launching Notepad from PowerShell produced a **real Sysmon Event ID 1** with `powershell.exe` as the parent. This proves an event was collected, **not** a threat was detected.
 - The initial event was captured **before** the VM clock was corrected. Its absolute timestamp is not reliable for cross-system correlation.
 - See [Day 2 telemetry case note](investigations/D2-001-sysmon-notepad.md).
+
+**D2-05 — Logon auditing — Success and Failure verified**
+
+![Logon auditing — Success and Failure verified](evidence/day-02/D2-05_logon_audit_verified.png)
+
+**D2-06 — Process Creation auditing — before and after**
+
+![Process Creation auditing — before and after](evidence/day-02/D2-06_process_creation_audit.png)
+
+**D2-08 — Built-in Sysmon optional feature — Enabled**
+
+![Built-in Sysmon optional feature — Enabled](evidence/day-02/D2-08_sysmon_feature_enabled.png)
+
+**D2-09 — Sysmon installation and Running service**
+
+![Sysmon installation and Running service](evidence/day-02/D2-09_sysmon_service_running.png)
+
+**D2-10 — Sysmon Event ID 1 — benign Notepad launch (identity redacted; pre-clock correction)**
+
+![Sysmon Event ID 1 — benign Notepad launch (identity redacted; pre-clock correction)](evidence/day-02/D2-10_sysmon_event_1_notepad_redacted.png)
+
+**D2-13 — UK time zone and corrected VM clock display**
+
+![UK time zone and corrected VM clock display](evidence/day-02/D2-13_timezone_and_clock_corrected.png)
 
 ## Documentation
 

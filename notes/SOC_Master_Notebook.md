@@ -114,12 +114,20 @@ Get-WinEvent -LogName System -MaxEvents 5 |
     Select-Object TimeCreated, Id, ProviderName, LevelDisplayName
 ```
 
+**D1-03 — Windows System log — five recent events**
+
+![Windows System log — five recent events](../evidence/day-01/D1-03_system_event_summary.png)
+
 **Command 2 — retrieve event details, including full messages:**
 
 ```powershell
 Get-WinEvent -LogName System -MaxEvents 5 |
     Format-List TimeCreated, Id, ProviderName, LevelDisplayName, Message
 ```
+
+**D1-04 — Windows System log — expanded driver messages**
+
+![Windows System log — expanded driver messages](../evidence/day-01/D1-04_system_event_details.png)
 
 | Syntax | Function |
 |---|---|
@@ -286,6 +294,10 @@ auditpol /get /subcategory:"Logon"
 - **Observed:** `Logon    Success and Failure` **already appeared before** the `/set` command. The command completed successfully and the subsequent check remained `Success and Failure`.
 - **Important distinction:** this verified the *policy setting*, not a 4624/4625 event produced in today's lab. Real failed-logon testing belongs to Day 3.
 
+**D2-05 — Logon auditing — Success and Failure verified**
+
+![Logon auditing — Success and Failure verified](../evidence/day-02/D2-05_logon_audit_verified.png)
+
 ### B. Enable process creation auditing
 
 ```powershell
@@ -298,6 +310,10 @@ auditpol /get /subcategory:"Process Creation"
 - **Configuration command:** `The command was successfully executed.`
 - **After:** `Success`.
 - This enables auditing for Windows Security event 4688 when qualifying process-creation activity occurs. The screenshot verifies the policy setting; a separate 4688 event was **not** supplied today.
+
+**D2-06 — Process Creation auditing — before and after**
+
+![Process Creation auditing — before and after](../evidence/day-02/D2-06_process_creation_audit.png)
 
 ### C. Check if Sysmon is present
 
@@ -324,6 +340,14 @@ Get-Service -Name "Sysmon"
 - **Installation output:** `Sysmon installed.`, `SysmonDrv started.`, `Sysmon started.`
 - **Service check:** `Status : Running`, `Name : Sysmon`.
 - No separate downloadable Sysmon binary was required in this Windows build. A dedicated advanced XML filtering configuration has **not** been applied or verified yet; avoid claiming custom detection engineering at this stage.
+
+**D2-08 — Built-in Sysmon optional feature — Enabled**
+
+![Built-in Sysmon optional feature — Enabled](../evidence/day-02/D2-08_sysmon_feature_enabled.png)
+
+**D2-09 — Sysmon installation and Running service**
+
+![Sysmon installation and Running service](../evidence/day-02/D2-09_sysmon_service_running.png)
 
 ### E. Generate a harmless test process and query Sysmon
 
@@ -358,6 +382,10 @@ Get-WinEvent -FilterHashtable @{
 
 **Timestamp-quality warning:** The guest was originally configured to `Pacific Standard Time`, and its clock was subsequently shown to be wrong even after the zone was corrected. Thus the **original Sysmon event's absolute UTC timestamp is not reliable for external timeline correlation**. Keep it as proof of *process telemetry*, but do not portray it as an accurately timed investigation event. Generate fresh events after the Day 2 clock fix during Day 3.
 
+**D2-10 — Sysmon Event ID 1 — benign Notepad launch (identity redacted; pre-clock correction)**
+
+![Sysmon Event ID 1 — benign Notepad launch (identity redacted; pre-clock correction)](../evidence/day-02/D2-10_sysmon_event_1_notepad_redacted.png)
+
 ### F. Diagnose and correct time and timezone
 
 ```powershell
@@ -372,6 +400,10 @@ Get-Date
 - Student then manually adjusted the guest's date/time to match the host clock.
 - Final screenshot showed `Id : GMT Standard Time` and `Get-Date : Thursday, October 22, 2026 1:33:01 PM`. This is consistent with UK local time for the session. The UK observes daylight saving time on this date; the base UTC offset shown by `Get-TimeZone` is not the operative seasonal offset.
 - The final screenshot confirms corrected VM clock display, **not** NTP synchronization or long-term clock-drift validation. VMware guest time sync configuration was not independently checked.
+
+**D2-13 — UK time zone and corrected VM clock display**
+
+![UK time zone and corrected VM clock display](../evidence/day-02/D2-13_timezone_and_clock_corrected.png)
 
 ## Case D2-001 — Benign process creation telemetry
 
