@@ -1,3 +1,14 @@
-# KQL queries — pending Day 4
+# My tested KQL queries
 
-I haven't run KQL queries for this project yet. I'll add the queries and identify their datasets once I have tested them. Practice examples are not verified detections.
+I ran these queries against Azure Data Explorer's public help cluster, SecurityLogs database, AuthenticationEvents table. This is historical Microsoft practice data, not the Windows SecurityEvent schema or a deployed Sentinel rule. Select each independent query block separately; run the final join as a single block. The original basic filters return password_hash values, so avoid exposing those raw results publicly.
+
+| File | Purpose | Observed result |
+|---|---|---|
+| [01-authentication-filtering.kql](01-authentication-filtering.kql) | Basic failed-login and host filters | Ten displayed rows per filter |
+| [02-projection-and-sorting.kql](02-projection-and-sorting.kql) | Projection, conversion and sorting | Ten displayed rows per query |
+| [03-authentication-aggregation.kql](03-authentication-aggregation.kql) | Counts by user and source | 2,177 failures; maxima 22/user and 10/IP |
+| [04-password-guessing.kql](04-password-guessing.kql) | Repeated failures per account/source/host/hour | Seven matching groups |
+| [05-password-spraying.kql](05-password-spraying.kql) | Distinct targeted users per source/host/hour | Zero matching groups |
+| [06-failure-to-success.kql](06-failure-to-success.kql) | Failure-to-success correlation | Ten displayed groups; two matched failures each |
+
+See [my investigation report](../investigations/D4-001-kql-authentication-analysis.md) for exact queries, screenshots, explanations and limitations. The thresholds are educational, not validated production detection rules.

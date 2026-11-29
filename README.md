@@ -1,6 +1,6 @@
 # SOC Detection & Incident Response Lab
 
-**Status: In progress — Days 1–3 completed (3/6), Day 4 not started**  
+**Status: In progress — Days 1–4 completed (4/6), Day 5 not started**  
 **Focus:** Windows Event Logs · Sysmon · PowerShell · KQL · Microsoft Sentinel (planned)  
 **Scope:** Independent cybersecurity portfolio project, separate from university team work.
 
@@ -20,8 +20,8 @@ Windows 11 host (Lenovo laptop)
                 ├── PowerShell / Event Viewer
                 └── Isolated during safe test scenarios
 
-Later, separate learning environments:
-  ├── Microsoft KQL sample datasets (not the local VM telemetry)
+Separate learning environments:
+  ├── Microsoft KQL sample datasets — tested (not the local VM telemetry)
   └── Microsoft Sentinel (conditional on trial/licence and budget limits)
 ```
 
@@ -34,7 +34,7 @@ Later, separate learning environments:
 | 1 | SOC fundamentals and bounded review of 5 existing Windows *host* System events | **Completed** |
 | 2 | VMware guest, Windows audit policy, built-in Sysmon and real benign process event | **Completed** |
 | 3 | Generate and investigate harmless authentication/process events; correlate Security and Sysmon by session | **Completed** |
-| 4 | KQL against clearly labelled Microsoft sample data | Not started |
+| 4 | KQL filtering, aggregation, hunting queries and correlation using Microsoft sample data | **Completed** |
 | 5 | Hands-on Sentinel analytics *if* access and billing controls permit | Not started |
 | 6 | Final incident report and portfolio review | Not started |
 
@@ -112,16 +112,40 @@ I generated three local failed logons (4625) for `SOC-Test` by entering an incor
 
 See the [complete Day 3 investigation with all 15 screenshots](investigations/D3-001-authentication-and-process-correlation.md).
 
+### Day 4 — KQL authentication analysis
+
+I used Azure Data Explorer's public SecurityLogs practice database to inspect, filter, aggregate and correlate authentication records. I counted **2,177 failed rows**, found **seven** groups matching my repeated-failure threshold, **zero** matching my multi-account threshold and **ten** displayed failure-to-success groups. These are practice dataset results, not confirmed attacks or live Sentinel alerts.
+
+**D4-10 — 2,177 failed records**
+
+![2,177 failed records](evidence/day-04/D4-10_total_failures.png)
+
+**D4-13 — Seven repeated-failure groups**
+
+![Seven repeated-failure groups](evidence/day-04/D4-13_password_guessing.png)
+
+**D4-14 — Zero multi-account groups**
+
+![Zero multi-account groups](evidence/day-04/D4-14_password_spraying_empty.png)
+
+**D4-15 — Ten displayed correlation groups**
+
+![Ten displayed correlation groups](evidence/day-04/D4-15_failure_to_success_join.png)
+
+See my [Day 4 investigation](investigations/D4-001-kql-authentication-analysis.md) and [tested KQL query library](queries/README.md).
+
 ## Documentation
 
-- [Cumulative master notebook (Days 1–3)](notes/SOC_Master_Notebook.md) — my technical notes, commands, evidence, reference questions and progress.
+- [Cumulative master notebook (Days 1–4)](notes/SOC_Master_Notebook.md) — my technical notes, commands, evidence, reference questions and progress.
 - [Evidence index](evidence/README.md) — selected, privacy-reviewed screenshots mapped to the exact claims they support.
 - [Day 1 case](investigations/D1-001-windows-system-events.md)
 - [Day 2 case](investigations/D2-001-sysmon-notepad.md)
 - [Day 3 case](investigations/D3-001-authentication-and-process-correlation.md)
+- [Day 4 case](investigations/D4-001-kql-authentication-analysis.md)
+- [Tested KQL query library](queries/README.md)
 - [Roadmap](docs/roadmap.md)
 
 ## Integrity and limitations
-I captured the screenshots during my lab exercises. They do not demonstrate a working Wazuh/Sentinel deployment, malicious activity, brute-force detection, an incident or production-grade isolation. I have kept some screenshots private and obscured local identifiers in selected public copies. I cropped the Day 3 Event Viewer filter screenshot. The unmodified originals are stored separately.
+I captured the screenshots during my lab exercises. They do not demonstrate a working Wazuh/Sentinel deployment, malicious activity, validated production detection, an incident or production-grade isolation. I have kept some screenshots private and obscured local identifiers in selected public copies. I cropped the Day 3 Event Viewer filter screenshot. The unmodified originals are stored separately.
 
-**Next step:** Day 4 — KQL fundamentals using clearly labelled practice data.
+**Next step:** Day 5 — Microsoft Sentinel detection engineering, conditional on access and billing safeguards.

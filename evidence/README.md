@@ -134,3 +134,86 @@ I have kept D2-01–D2-04, D2-07 and D2-11–D2-12 in my private evidence archiv
 
 ![Event 4624 — separate successful session 0x12A9A5](day-03/D3-15_correlated_logon_redacted.png)
 
+
+## Day 4 — KQL on Microsoft practice data
+
+I executed these queries against the public help cluster. These screenshots are not my VM telemetry. Public copies are resized and colour-quantised; account headers and password-hash values are obscured where applicable.
+
+| ID | Evidence | Limitation |
+|---|---|---|
+| D4-01 | [Five StormEvents rows](day-04/D4-01_environment.png) | Environment check only; weather sample |
+| D4-02 | [Eight SecurityLogs tables](day-04/D4-02_tables.png) | Database inventory only |
+| D4-03 | [Five sample authentication records](day-04/D4-03_authentication_sample_redacted.png) | Sample data; password hash values obscured |
+| D4-04 | [Seven string columns](day-04/D4-04_schema.png) | Column types, not detections |
+| D4-05 | [Ten failed logins](day-04/D4-05_failed_logins_redacted.png) | Limited rows; hash values obscured |
+| D4-06 | [Ten failures on MAIL-SERVER01](day-04/D4-06_host_filter_redacted.png) | Limited rows; hash values obscured |
+| D4-07 | [Five projected fields](day-04/D4-07_project.png) | Selected output fields only |
+| D4-08 | [Timestamp conversion](day-04/D4-08_convert_timestamp.png) | Displayed conversions; full-table conversion failures not measured |
+| D4-09 | [Ten latest failures](day-04/D4-09_sort.png) | Latest within historical sample |
+| D4-10 | [2,177 failed records](day-04/D4-10_total_failures.png) | Full matching sample rows, not attack count |
+| D4-11 | [Counts by user](day-04/D4-11_group_by_user.png) | Dataset-wide totals |
+| D4-12 | [Counts by IP](day-04/D4-12_group_by_source.png) | Dataset-wide totals; no IP reputation conclusion |
+| D4-13 | [Seven repeated-failure groups](day-04/D4-13_password_guessing.png) | Training threshold; no confirmed attack |
+| D4-14 | [Zero multi-account groups](day-04/D4-14_password_spraying_empty.png) | No group met chosen threshold |
+| D4-15 | [Ten displayed correlation groups](day-04/D4-15_failure_to_success_join.png) | Capped output; matched pairs, not verified sessions |
+
+**D4-01 — Five StormEvents rows**
+
+![Five StormEvents rows](day-04/D4-01_environment.png)
+
+**D4-02 — Eight SecurityLogs tables**
+
+![Eight SecurityLogs tables](day-04/D4-02_tables.png)
+
+**D4-03 — Five sample authentication records**
+
+![Five sample authentication records](day-04/D4-03_authentication_sample_redacted.png)
+
+**D4-04 — Seven string columns**
+
+![Seven string columns](day-04/D4-04_schema.png)
+
+**D4-05 — Ten failed logins**
+
+![Ten failed logins](day-04/D4-05_failed_logins_redacted.png)
+
+**D4-06 — Ten failures on MAIL-SERVER01**
+
+![Ten failures on MAIL-SERVER01](day-04/D4-06_host_filter_redacted.png)
+
+**D4-07 — Five projected fields**
+
+![Five projected fields](day-04/D4-07_project.png)
+
+**D4-08 — Timestamp conversion**
+
+![Timestamp conversion](day-04/D4-08_convert_timestamp.png)
+
+**D4-09 — Ten latest failures**
+
+![Ten latest failures](day-04/D4-09_sort.png)
+
+**D4-10 — 2,177 failed records**
+
+![2,177 failed records](day-04/D4-10_total_failures.png)
+
+**D4-11 — Counts by user**
+
+![Counts by user](day-04/D4-11_group_by_user.png)
+
+**D4-12 — Counts by IP**
+
+![Counts by IP](day-04/D4-12_group_by_source.png)
+
+**D4-13 — Seven repeated-failure groups**
+
+![Seven repeated-failure groups](day-04/D4-13_password_guessing.png)
+
+**D4-14 — Zero multi-account groups**
+
+![Zero multi-account groups](day-04/D4-14_password_spraying_empty.png)
+
+**D4-15 — Ten displayed correlation groups**
+
+![Ten displayed correlation groups](day-04/D4-15_failure_to_success_join.png)
+
