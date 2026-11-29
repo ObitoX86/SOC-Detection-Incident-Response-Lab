@@ -1,6 +1,6 @@
 # SOC Detection & Incident Response Lab
 
-**Status: In progress — Days 1 and 2 completed, Day 3 not started**  
+**Status: In progress — Days 1–3 completed (3/6), Day 4 not started**  
 **Focus:** Windows Event Logs · Sysmon · PowerShell · KQL · Microsoft Sentinel (planned)  
 **Scope:** Independent cybersecurity portfolio project, separate from university team work.
 
@@ -33,7 +33,7 @@ Later, separate learning environments:
 |---|---|---|
 | 1 | SOC fundamentals and bounded review of 5 existing Windows *host* System events | **Completed 14 Oct 2026** |
 | 2 | VMware guest, Windows audit policy, built-in Sysmon and real benign process event | **Completed 22 Oct 2026** |
-| 3 | Generate and investigate harmless authentication/process events | Not started |
+| 3 | Generate and investigate harmless authentication/process events; correlate Security and Sysmon by session | **Completed 29 Nov 2026** |
 | 4 | KQL against clearly labelled Microsoft sample data | Not started |
 | 5 | Hands-on Sentinel analytics *if* access and billing controls permit | Not started |
 | 6 | Final incident report and portfolio review | Not started |
@@ -86,15 +86,42 @@ Later, separate learning environments:
 
 ![UK time zone and corrected VM clock display](evidence/day-02/D2-13_timezone_and_clock_corrected.png)
 
+### Day 3 — Authentication investigation and process correlation
+
+Three genuine local 4625 failures for SOC-Test (wrong password), followed by a 4624 success at 12:20:34. A **separate** successful session at 14:03:39 was correlated to whoami.exe and hostname.exe using Logon ID 0x12A9A5. The first Sysmon query returned no records; a broader query recovered both processes. The intended cmd.exe event remains unverified. This was an authorised simulation, not an attack or SIEM detection.
+
+**D3-06 — Security log list: three 4625 failures then 4624 success**
+
+![Security log list: three 4625 failures then 4624 success](evidence/day-03/D3-06_authentication_summary.png)
+
+**D3-11 — Event 4624 — 12:20:34, session 0x5DE10A**
+
+![Event 4624 — 12:20:34, session 0x5DE10A](evidence/day-03/D3-11_successful_logon_122034_redacted.png)
+
+**D3-13 — Initial filtered Sysmon query returned no displayed records**
+
+![Initial filtered Sysmon query returned no displayed records](evidence/day-03/D3-13_initial_query_empty.png)
+
+**D3-14 — Sysmon Event 1: hostname.exe and whoami.exe, shared parent and session**
+
+![Sysmon Event 1: hostname.exe and whoami.exe, shared parent and session](evidence/day-03/D3-14_sysmon_process_events_redacted.png)
+
+**D3-15 — Event 4624 — 14:03:39, session 0x12A9A5**
+
+![Event 4624 — 14:03:39, session 0x12A9A5](evidence/day-03/D3-15_correlated_logon_redacted.png)
+
+See the [complete Day 3 investigation with all 15 screenshots](investigations/D3-001-authentication-and-process-correlation.md).
+
 ## Documentation
 
-- [Cumulative master notebook (Days 1–2)](notes/SOC_Master_Notebook.md) — detailed lessons, commands and explanations, evidence register, answer keys and progress.
+- [Cumulative master notebook (Days 1–3)](notes/SOC_Master_Notebook.md) — detailed lessons, commands and explanations, evidence register, answer keys and progress.
 - [Evidence index](evidence/README.md) — selected, privacy-reviewed screenshots mapped to the exact claims they support.
 - [Day 1 case](investigations/D1-001-windows-system-events.md)
 - [Day 2 case](investigations/D2-001-sysmon-notepad.md)
+- [Day 3 case](investigations/D3-001-authentication-and-process-correlation.md)
 - [Roadmap](docs/roadmap.md)
 
 ## Integrity and limitations
-The screenshots are from genuine learner-supplied tests. They do not demonstrate a working Wazuh/Sentinel deployment, malicious activity, brute-force detection, an incident or production-grade isolation. Some screenshots are intentionally withheld from the public repository; one published Sysmon screenshot has local machine/account identifiers obscured. The original unmodified files remain in a separate private evidence archive.
+The screenshots are from genuine learner-supplied tests. They do not demonstrate a working Wazuh/Sentinel deployment, malicious activity, brute-force detection, an incident or production-grade isolation. Some screenshots are intentionally withheld from the public repository; selected screenshots have local identifiers obscured; the Day 3 Event Viewer filter screenshot is cropped. The original unmodified files remain in a separate private evidence archive.
 
-**Next step:** Day 3 — generate fresh, correctly timed benign events and investigate Windows Security/Sysmon records.
+**Next step:** Day 4 — KQL fundamentals using clearly labelled practice data.
