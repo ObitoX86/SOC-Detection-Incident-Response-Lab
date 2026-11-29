@@ -1,0 +1,11 @@
+// Tested on help/SecurityLogs, AuthenticationEvents (Microsoft practice data).
+// Not a deployed Sentinel rule. Run individual blocks separately.
+
+AuthenticationEvents
+| where result == "Failed Login"
+| take 10
+
+AuthenticationEvents
+| where result == "Failed Login"
+    and hostname == "MAIL-SERVER01"
+| take 10

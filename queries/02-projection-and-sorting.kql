@@ -1,0 +1,21 @@
+// Tested on help/SecurityLogs, AuthenticationEvents (Microsoft practice data).
+// Not a deployed Sentinel rule. Run individual blocks separately.
+
+AuthenticationEvents
+| where result == "Failed Login"
+| project timestamp, username, src_ip, hostname, result
+| take 10
+
+AuthenticationEvents
+| where result == "Failed Login"
+| extend EventTime = todatetime(timestamp)
+| project EventTime, username, src_ip, hostname, result
+| take 10
+
+AuthenticationEvents
+| where result == "Failed Login"
+| extend EventTime = todatetime(timestamp)
+| where isnotnull(EventTime)
+| project EventTime, username, src_ip, hostname, result
+| sort by EventTime desc
+| take 10

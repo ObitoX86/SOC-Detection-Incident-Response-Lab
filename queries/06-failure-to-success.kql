@@ -1,0 +1,21 @@
+// Tested on help/SecurityLogs, AuthenticationEvents (Microsoft practice data).
+// Not a deployed Sentinel rule. Run entire block together.
+
+let FailedLogins = AuthenticationEvents
+| where result == "Failed Login"
+| extend FailureTime = todatetime(timestamp)
+| project username, src_ip, hostname, FailureTime;
+let SuccessfulLogins = AuthenticationEvents
+| where result == "Successful Login"
+| extend SuccessTime = todatetime(timestamp)
+| project username, src_ip, hostname, SuccessTime;
+FailedLogins
+| join kind=inner (SuccessfulLogins) on username, src_ip, hostname
+| where SuccessTime > FailureTime
+    and SuccessTime <= FailureTime + 10m
+| summarize FailedAttempts = count(),
+    FirstFailure = min(FailureTime),
+    LastFailure = max(FailureTime)
+    by username, src_ip, hostname, SuccessTime
+| sort by FailedAttempts desc
+| take 10

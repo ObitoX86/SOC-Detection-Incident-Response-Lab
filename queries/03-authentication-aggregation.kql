@@ -1,0 +1,18 @@
+// Tested on help/SecurityLogs, AuthenticationEvents (Microsoft practice data).
+// Not a deployed Sentinel rule. Run individual blocks separately.
+
+AuthenticationEvents
+| where result == "Failed Login"
+| summarize FailedAttempts = count()
+
+AuthenticationEvents
+| where result == "Failed Login"
+| summarize FailedAttempts = count() by username
+| sort by FailedAttempts desc
+| take 10
+
+AuthenticationEvents
+| where result == "Failed Login"
+| summarize FailedAttempts = count() by src_ip
+| sort by FailedAttempts desc
+| take 10
