@@ -5,9 +5,9 @@
 **Scope:** Independent cybersecurity portfolio project, separate from university team work.
 
 ## Objective
-Build a reproducible beginner SOC investigation workflow: configure Windows endpoint logging, generate harmless test activity, examine genuine events, document the evidence, practise KQL and, if suitable access and billing safeguards permit, test a detection in Microsoft Sentinel.
+I'm building a SOC investigation workflow to practise how to configure Windows endpoint logging, generate harmless test activity, examine genuine events, document the evidence, practise KQL and, if suitable access and billing safeguards permit, test a detection in Microsoft Sentinel.
 
-This is a six-lesson, UK SOC employability-focused project. Wazuh was considered but **is not part of the current implementation**: it would add server setup time, while current learning priorities are Windows endpoint telemetry, KQL and Microsoft security workflows.
+I decided to focus this six-lesson project on Windows endpoint telemetry, KQL and Microsoft security workflows. I considered Wazuh, but it is not part of the current implementation. It remains an option for a separate extension.
 
 ## Architecture and boundary
 
@@ -25,7 +25,7 @@ Later, separate learning environments:
   └── Microsoft Sentinel (conditional on trial/licence and budget limits)
 ```
 
-**Safety:** The student reported VM guest isolation and network disconnection; a clean baseline snapshot was created before Windows auditing changes. No live malware, phishing or unauthorised activity is planned. Virtualisation is not a guarantee of containment. Do not put a VM's entire disk, credentials, private logs or tokens in this repository.
+**Safety:** I disconnected the VM network, configured guest isolation and created a clean baseline snapshot before changing Windows auditing settings. No live malware, phishing or unauthorised activity is planned. Virtualisation is not a guarantee of containment. Do not put a VM's entire disk, credentials, private logs or tokens in this repository.
 
 ## Progress
 
@@ -41,9 +41,9 @@ Later, separate learning environments:
 ## Verified work
 
 ### Day 1 — Windows event triage
-- A read-only PowerShell query retrieved five actual events from the **host System log**.
+- I used a read-only PowerShell query to retrieve five events from the **host System log**.
 - The records included three `nhi` power-management informational entries and two `hcmon` USB-monitoring warnings.
-- Examining messages found **no evidence sufficient to establish a security incident in these five records**. This does not prove the wider host was free of threats.
+- After reading the messages, I found **no evidence sufficient to establish a security incident in these five records**. This does not prove the wider host was free of threats.
 - **No attack was simulated and no SIEM alert occurred.** See [Day 1 case note](investigations/D1-001-windows-system-events.md).
 
 **D1-03 — Windows System log — five recent events**
@@ -55,11 +55,11 @@ Later, separate learning environments:
 ![Windows System log — expanded driver messages](evidence/day-01/D1-04_system_event_details.png)
 
 ### Day 2 — Windows telemetry verification
-- In the dedicated `SOC-WIN11` VM, Logon auditing was verified as `Success and Failure` (already enabled at first check).
-- Process Creation auditing changed from `No Auditing` to `Success`.
-- Built-in Sysmon was enabled and started; its Windows service was verified `Running`.
+- In my `SOC-WIN11` VM, I verified Logon auditing as `Success and Failure` (already enabled at first check).
+- I changed Process Creation auditing from `No Auditing` to `Success`.
+- I enabled and started built-in Sysmon and verified that the service was `Running`.
 - Launching Notepad from PowerShell produced a **real Sysmon Event ID 1** with `powershell.exe` as the parent. This proves an event was collected, **not** a threat was detected.
-- The initial event was captured **before** the VM clock was corrected. Its absolute timestamp is not reliable for cross-system correlation.
+- I captured the initial event **before** correcting the VM clock. Its absolute timestamp is not reliable for cross-system correlation.
 - See [Day 2 telemetry case note](investigations/D2-001-sysmon-notepad.md).
 
 **D2-05 — Logon auditing — Success and Failure verified**
@@ -88,15 +88,15 @@ Later, separate learning environments:
 
 ### Day 3 — Authentication investigation and process correlation
 
-Three genuine local 4625 failures for SOC-Test (wrong password), followed by a 4624 success at 12:20:34. A **separate** successful session at 14:03:39 was correlated to whoami.exe and hostname.exe using Logon ID 0x12A9A5. The first Sysmon query returned no records; a broader query recovered both processes. The intended cmd.exe event remains unverified. This was an authorised simulation, not an attack or SIEM detection.
+I generated three local failed logons (4625) for `SOC-Test` by entering an incorrect password, then logged in successfully (4624). In a separate session, I correlated `whoami.exe` and `hostname.exe` with the successful logon using Logon ID `0x12A9A5`. My first Sysmon query returned no records, so I broadened the filter and found both process events. I could not verify the `cmd.exe` event. This was a controlled test, not an actual attack or a SIEM detection.
 
 **D3-06 — Security log list: three 4625 failures then 4624 success**
 
 ![Security log list: three 4625 failures then 4624 success](evidence/day-03/D3-06_authentication_summary.png)
 
-**D3-11 — Event 4624 — 12:20:34, session 0x5DE10A**
+**D3-11 — Event 4624 — first successful session 0x5DE10A**
 
-![Event 4624 — 12:20:34, session 0x5DE10A](evidence/day-03/D3-11_successful_logon_122034_redacted.png)
+![Event 4624 — first successful session 0x5DE10A](evidence/day-03/D3-11_successful_logon_redacted.png)
 
 **D3-13 — Initial filtered Sysmon query returned no displayed records**
 
@@ -106,15 +106,15 @@ Three genuine local 4625 failures for SOC-Test (wrong password), followed by a 4
 
 ![Sysmon Event 1: hostname.exe and whoami.exe, shared parent and session](evidence/day-03/D3-14_sysmon_process_events_redacted.png)
 
-**D3-15 — Event 4624 — 14:03:39, session 0x12A9A5**
+**D3-15 — Event 4624 — separate successful session 0x12A9A5**
 
-![Event 4624 — 14:03:39, session 0x12A9A5](evidence/day-03/D3-15_correlated_logon_redacted.png)
+![Event 4624 — separate successful session 0x12A9A5](evidence/day-03/D3-15_correlated_logon_redacted.png)
 
 See the [complete Day 3 investigation with all 15 screenshots](investigations/D3-001-authentication-and-process-correlation.md).
 
 ## Documentation
 
-- [Cumulative master notebook (Days 1–3)](notes/SOC_Master_Notebook.md) — detailed lessons, commands and explanations, evidence register, answer keys and progress.
+- [Cumulative master notebook (Days 1–3)](notes/SOC_Master_Notebook.md) — my technical notes, commands, evidence, reference questions and progress.
 - [Evidence index](evidence/README.md) — selected, privacy-reviewed screenshots mapped to the exact claims they support.
 - [Day 1 case](investigations/D1-001-windows-system-events.md)
 - [Day 2 case](investigations/D2-001-sysmon-notepad.md)
@@ -122,6 +122,6 @@ See the [complete Day 3 investigation with all 15 screenshots](investigations/D3
 - [Roadmap](docs/roadmap.md)
 
 ## Integrity and limitations
-The screenshots are from genuine learner-supplied tests. They do not demonstrate a working Wazuh/Sentinel deployment, malicious activity, brute-force detection, an incident or production-grade isolation. Some screenshots are intentionally withheld from the public repository; selected screenshots have local identifiers obscured; the Day 3 Event Viewer filter screenshot is cropped. The original unmodified files remain in a separate private evidence archive.
+I captured the screenshots during my lab exercises. They do not demonstrate a working Wazuh/Sentinel deployment, malicious activity, brute-force detection, an incident or production-grade isolation. I have kept some screenshots private and obscured local identifiers in selected public copies. I cropped the Day 3 Event Viewer filter screenshot. The unmodified originals are stored separately.
 
 **Next step:** Day 4 — KQL fundamentals using clearly labelled practice data.

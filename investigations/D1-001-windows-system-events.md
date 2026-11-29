@@ -1,10 +1,10 @@
 # D1-001 — Baseline Windows System log triage
 
 **Status:** Educational triage closed; **no incident established**.  
-**Observed on:** 14 October 2026, personal Windows host (not the SOC VM).  
+**Environment:** My personal Windows host (not the SOC VM).  
 **Method:** Read-only `Get-WinEvent` query, five recent System channel records.
 
-## Commands executed
+## Commands I used
 
 ```powershell
 Get-WinEvent -LogName System -MaxEvents 5 |
@@ -14,13 +14,13 @@ Get-WinEvent -LogName System -MaxEvents 5 |
     Format-List TimeCreated, Id, ProviderName, LevelDisplayName, Message
 ```
 
-## Genuine observations
+## What I found
 
 - Event 9007 (`nhi`, Information), twice: driver entered RTD3.
 - Event 9008 (`nhi`, Information), once: driver exited RTD3.
 - Event 0 (`hcmon`, Warning), twice: USB monitoring component reported unrecognised drivers `\Driver\PnpManager` and `\Driver\nssvpd`.
 
-These records do **not** show an attacker, a security alert, an infection or an unauthorised logon. A Windows Warning severity is not a threat verdict.
+I found no evidence in these records of an attacker, a security alert, an infection or an unauthorised logon. A Windows Warning severity is not a threat verdict.
 
 ## Evidence
 
@@ -33,4 +33,4 @@ These records do **not** show an attacker, a security alert, an infection or an 
 ![Windows System log — expanded driver messages](../evidence/day-01/D1-04_system_event_details.png)
 
 ## Limitation
-Only five System log records from the host were examined. This limited review cannot establish an all-clear for the rest of the machine or the network.
+I only examined five System log records from the host. This limited review cannot establish an all-clear for the rest of the machine or the network.

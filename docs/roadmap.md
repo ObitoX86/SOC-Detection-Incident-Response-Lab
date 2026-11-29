@@ -1,4 +1,4 @@
-# Six-lesson roadmap
+# My lab roadmap
 
 1. **Day 1 — Complete:** SOC concepts; events vs alerts vs incidents; architecture; genuine read-only host log triage.
 2. **Day 2 — Complete:** Isolated Windows 11 VM in VMware; baseline snapshot; logon/process auditing; built-in Sysmon; benign Notepad process telemetry; time-zone/clock correction.
@@ -7,4 +7,4 @@
 5. **Day 5 — Conditional:** Sentinel investigation and detection validation if live access and cost safeguards are suitable. Otherwise, label exercises design-only.
 6. **Day 6 — Planned:** Incident report, MITRE ATT&CK mapping where evidence supports it, limitations, repository presentation.
 
-**Progress rule:** No day is complete until the learner explicitly confirms it. Only user-supported actual results are included as verified evidence.
+I mark a lesson complete once I have finished the work. I keep planned exercises and verified results separate.

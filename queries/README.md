@@ -1,3 +1,3 @@
 # KQL queries — pending Day 4
 
-No KQL query has been executed or verified for this project yet. Tested queries and their datasets will be added only after Day 4 exercises are completed. Do not label query examples as real detections.
+I haven't run KQL queries for this project yet. I'll add the queries and identify their datasets once I have tested them. Practice examples are not verified detections.
