@@ -31,9 +31,9 @@ Later, separate learning environments:
 
 | Day | Work | Status |
 |---|---|---|
-| 1 | SOC fundamentals and bounded review of 5 existing Windows *host* System events | **Completed 14 Oct 2026** |
-| 2 | VMware guest, Windows audit policy, built-in Sysmon and real benign process event | **Completed 22 Oct 2026** |
-| 3 | Generate and investigate harmless authentication/process events; correlate Security and Sysmon by session | **Completed 29 Nov 2026** |
+| 1 | SOC fundamentals and bounded review of 5 existing Windows *host* System events | **Completed** |
+| 2 | VMware guest, Windows audit policy, built-in Sysmon and real benign process event | **Completed** |
+| 3 | Generate and investigate harmless authentication/process events; correlate Security and Sysmon by session | **Completed** |
 | 4 | KQL against clearly labelled Microsoft sample data | Not started |
 | 5 | Hands-on Sentinel analytics *if* access and billing controls permit | Not started |
 | 6 | Final incident report and portfolio review | Not started |
