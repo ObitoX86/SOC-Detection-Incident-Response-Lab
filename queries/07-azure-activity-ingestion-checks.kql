@@ -1,0 +1,18 @@
+// Executed against the lab Log Analytics workspace, not Microsoft sample data.
+// Run each query separately. No records were returned in the tested windows.
+// These are ingestion diagnostics, not production detection rules.
+
+AzureActivity
+| where TimeGenerated > ago(5h)
+| where ResourceGroup =~ "rg-soc-lab"
+| project TimeGenerated, OperationNameValue,
+    ActivityStatusValue, ResourceGroup, Caller
+| sort by TimeGenerated desc
+
+AzureActivity
+| where TimeGenerated > ago(24h)
+| count
+
+AzureActivity
+| where TimeGenerated > ago(7d)
+| count

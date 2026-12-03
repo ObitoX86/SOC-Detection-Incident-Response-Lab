@@ -217,3 +217,36 @@ I executed these queries against the public help cluster. These screenshots are 
 
 ![Ten displayed correlation groups](day-04/D4-15_failure_to_success_join.png)
 
+
+## Day 5 — Microsoft Sentinel deployment and ingestion checks
+
+I kept selected technical screenshots only. These are cropped monochrome copies; they show deployment and troubleshooting, not successful end-to-end detection. Account and subscription identifiers are omitted.
+
+| ID | Evidence | Limitation |
+|---|---|---|
+| D5-01 | [Log Analytics workspace created](day-05/D5-01_workspace_created.png) | Workspace deployment only; not ingestion |
+| D5-02 | [Sentinel selected workspace](day-05/D5-02_sentinel_workspace.png) | Sentinel enabled; not a working connector |
+| D5-03 | [Successful Write tags operation](day-05/D5-03_source_event.png) | Event exists at the Azure source only |
+| D5-04 | [Seven-day AzureActivity count of zero](day-05/D5-04_ingestion_zero.png) | No records returned in the tested window |
+| D5-05 | [Azure Activity connector not connected](day-05/D5-05_connector_status.png) | No last log received; root cause unresolved |
+
+**D5-01 — Log Analytics workspace created**
+
+![Log Analytics workspace created](day-05/D5-01_workspace_created.png)
+
+**D5-02 — Sentinel selected workspace**
+
+![Sentinel selected workspace](day-05/D5-02_sentinel_workspace.png)
+
+**D5-03 — Successful Write tags operation**
+
+![Successful Write tags operation](day-05/D5-03_source_event.png)
+
+**D5-04 — Seven-day AzureActivity count of zero**
+
+![Seven-day AzureActivity count of zero](day-05/D5-04_ingestion_zero.png)
+
+**D5-05 — Azure Activity connector not connected**
+
+![Azure Activity connector not connected](day-05/D5-05_connector_status.png)
+

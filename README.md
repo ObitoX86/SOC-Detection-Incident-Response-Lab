@@ -1,29 +1,37 @@
 # SOC Detection & Incident Response Lab
 
-**Status: In progress — Days 1–4 completed (4/6), Day 5 not started**  
-**Focus:** Windows Event Logs · Sysmon · PowerShell · KQL · Microsoft Sentinel (planned)  
+**Status: In progress — Days 1–4 completed; Day 5 partially completed; Wazuh planned**  
+**Focus:** Windows Event Logs · Sysmon · PowerShell · KQL · Microsoft Sentinel (deployment tested) · Wazuh (planned)  
 **Scope:** Independent cybersecurity portfolio project, separate from university team work.
 
 ## Objective
-I'm building a SOC investigation workflow to practise how to configure Windows endpoint logging, generate harmless test activity, examine genuine events, document the evidence, practise KQL and, if suitable access and billing safeguards permit, test a detection in Microsoft Sentinel.
 
-I decided to focus this six-lesson project on Windows endpoint telemetry, KQL and Microsoft security workflows. I considered Wazuh, but it is not part of the current implementation. It remains an option for a separate extension.
+I'm building a SOC lab to practise collecting Windows security telemetry, developing detections, investigating alerts and documenting incident response. I completed the Windows and KQL foundations and deployed Microsoft Sentinel, but I could not verify cloud log ingestion. I've decided to use Wazuh as the primary SIEM for continuous endpoint monitoring. KQL and my Sentinel deployment remain separate learning experience.
 
 ## Architecture and boundary
 
-```text
-Windows 11 host (Lenovo laptop)
-    └── VMware Workstation
-          └── SOC-WIN11 (dedicated Windows 11 guest)
-                ├── Windows Security Event Log
-                ├── Microsoft Sysmon / Operational log
-                ├── PowerShell / Event Viewer
-                └── Isolated during safe test scenarios
+**Verified:** I use an isolated Windows 11 guest in VMware for Windows Security and Sysmon logs, plus Microsoft sample data for KQL. I deployed a separate Sentinel-enabled Log Analytics workspace and attempted Azure Activity ingestion; it is not receiving verified telemetry.
 
-Separate learning environments:
-  ├── Microsoft KQL sample datasets — tested (not the local VM telemetry)
-  └── Microsoft Sentinel (conditional on trial/licence and budget limits)
+**Planned Wazuh architecture:**
+
+```text
+VMware Workstation — private lab network (planned)
+  SOC-WIN11 (existing)
+    Windows Security Logs + Sysmon
+                 |
+          Wazuh agent (planned)
+                 |
+  SOC-WAZUH (planned Linux VM)
+    Wazuh manager -> Filebeat -> indexer -> dashboard
+                 |
+    SOC investigation and detection testing
+
+Separate cloud learning:
+  Azure Data Explorer sample data — KQL tested
+  Microsoft Sentinel — deployed; ingestion unverified; paused
 ```
+
+See the [planned architecture and validation milestones](docs/wazuh-architecture.md).
 
 **Safety:** I disconnected the VM network, configured guest isolation and created a clean baseline snapshot before changing Windows auditing settings. No live malware, phishing or unauthorised activity is planned. Virtualisation is not a guarantee of containment. Do not put a VM's entire disk, credentials, private logs or tokens in this repository.
 
@@ -35,8 +43,12 @@ Separate learning environments:
 | 2 | VMware guest, Windows audit policy, built-in Sysmon and real benign process event | **Completed** |
 | 3 | Generate and investigate harmless authentication/process events; correlate Security and Sysmon by session | **Completed** |
 | 4 | KQL filtering, aggregation, hunting queries and correlation using Microsoft sample data | **Completed** |
-| 5 | Hands-on Sentinel analytics *if* access and billing controls permit | Not started |
-| 6 | Final incident report and portfolio review | Not started |
+| 5 | Sentinel deployment and ingestion troubleshooting | **Partial — paused** |
+| 6 | Wazuh deployment and Windows agent integration | Planned |
+| 7 | Custom detection engineering and rule validation | Planned |
+| 8 | Controlled security event simulations | Planned |
+| 9 | Threat hunting and incident response | Planned |
+| 10 | Final investigation and portfolio documentation | Planned |
 
 ## Verified work
 
@@ -134,18 +146,34 @@ I used Azure Data Explorer's public SecurityLogs practice database to inspect, f
 
 See my [Day 4 investigation](investigations/D4-001-kql-authentication-analysis.md) and [tested KQL query library](queries/README.md).
 
+### Day 5 — Microsoft Sentinel deployment and troubleshooting
+
+I deployed a Log Analytics workspace and enabled Microsoft Sentinel. I configured Azure Activity forwarding and verified a successful tag operation at the source. The workspace returned **zero AzureActivity records** in the tested query windows, and the connector remained not connected. Policy remediation did not succeed. I paused cloud testing in favour of Wazuh; I have not tested a live Sentinel detection or incident.
+
+**D5-02 — Sentinel selected workspace**
+
+![Sentinel selected workspace](evidence/day-05/D5-02_sentinel_workspace.png)
+
+**D5-04 — Seven-day AzureActivity count of zero**
+
+![Seven-day AzureActivity count of zero](evidence/day-05/D5-04_ingestion_zero.png)
+
+See my [Day 5 technical case](investigations/D5-001-sentinel-deployment-and-ingestion.md) for the investigation, troubleshooting and limitations.
+
 ## Documentation
 
-- [Cumulative master notebook (Days 1–4)](notes/SOC_Master_Notebook.md) — my technical notes, commands, evidence, reference questions and progress.
+- [Cumulative master notebook (Days 1–5, Day 5 partial)](notes/SOC_Master_Notebook.md) — my technical notes, commands, evidence, reference questions and progress.
 - [Evidence index](evidence/README.md) — selected, privacy-reviewed screenshots mapped to the exact claims they support.
 - [Day 1 case](investigations/D1-001-windows-system-events.md)
 - [Day 2 case](investigations/D2-001-sysmon-notepad.md)
 - [Day 3 case](investigations/D3-001-authentication-and-process-correlation.md)
 - [Day 4 case](investigations/D4-001-kql-authentication-analysis.md)
 - [Tested KQL query library](queries/README.md)
+- [Day 5 deployment and ingestion case](investigations/D5-001-sentinel-deployment-and-ingestion.md)
+- [Planned Wazuh architecture](docs/wazuh-architecture.md)
 - [Roadmap](docs/roadmap.md)
 
 ## Integrity and limitations
-I captured the screenshots during my lab exercises. They do not demonstrate a working Wazuh/Sentinel deployment, malicious activity, validated production detection, an incident or production-grade isolation. I have kept some screenshots private and obscured local identifiers in selected public copies. I cropped the Day 3 Event Viewer filter screenshot. The unmodified originals are stored separately.
+I captured the screenshots during my lab exercises. They demonstrate local event generation, KQL practice and Sentinel deployment/troubleshooting, not a working end-to-end SIEM pipeline, malicious activity, validated production detection, a confirmed incident or production-grade isolation. Wazuh has not been deployed. I have kept some screenshots private and obscured local identifiers in selected public copies. I cropped the Day 3 Event Viewer filter screenshot. The unmodified originals are stored separately.
 
-**Next step:** Day 5 — Microsoft Sentinel detection engineering, conditional on access and billing safeguards.
+**Next step:** Review and clean up only my Azure lab resources, then begin Day 6 — Wazuh deployment and Windows agent integration.

@@ -12,3 +12,7 @@ I ran these queries against Azure Data Explorer's public help cluster, SecurityL
 | [06-failure-to-success.kql](06-failure-to-success.kql) | Failure-to-success correlation | Ten displayed groups; two matched failures each |
 
 See [my investigation report](../investigations/D4-001-kql-authentication-analysis.md) for exact queries, screenshots, explanations and limitations. The thresholds are educational, not validated production detection rules.
+
+## Azure lab diagnostic queries (Day 5)
+
+I ran these separately against my Sentinel-enabled workspace, not the public practice cluster. [07-azure-activity-ingestion-checks.kql](07-azure-activity-ingestion-checks.kql) contains the ingestion checks. The queries ran but returned no matching records in the tested windows. They are not detection rules. See [my Sentinel case](../investigations/D5-001-sentinel-deployment-and-ingestion.md).
