@@ -247,7 +247,7 @@ Case D3-001, Windows Security and Sysmon, standard test account SOC-Test. Three 
 
 Technique mapping describes analogous behaviour, not attribution of an attacker or proof of successful detection.
 
-**Limitations:** The cmd.exe test is unverified; Windows 4688 appears in the Event Viewer list but no specific test-process 4688 was correlated. No alert rule, Sentinel ingestion, KQL query or real compromise was tested. I did not revalidate VM isolation settings during this investigation. The recorded activities are distinct sessions, not a continuous attack. No host-wide all-clear is inferred.
+**Limitations:** The cmd.exe test is unverified; Windows 4688 appears in the Event Viewer list but no specific test-process 4688 was correlated. No alert rule, centralised SIEM ingestion, KQL query or real compromise was tested. I did not revalidate VM isolation settings during this investigation. The recorded activities are distinct sessions, not a continuous attack. No host-wide all-clear is inferred.
 
 ## Reference questions and explanations
 

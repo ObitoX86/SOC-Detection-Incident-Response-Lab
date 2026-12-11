@@ -57,5 +57,5 @@ I changed process creation auditing from **No Auditing** to **Success**, enabled
 
 - I deliberately launched Notepad, so I classified this as **expected benign activity**.
 - The initial Sysmon record predates a VM clock correction. Its printed event time must not be used for accurate cross-host correlation.
-- This evidence does not prove a detection rule was deployed or that Microsoft Sentinel or Defender was used.
+- This evidence does not prove a detection rule was deployed or that a centralised SIEM or Defender was used.
 - I configured guest isolation and Secure Boot, but I have not included an exported VM configuration to validate those settings.

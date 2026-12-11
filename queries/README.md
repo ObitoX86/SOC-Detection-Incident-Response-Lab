@@ -2,7 +2,7 @@
 
 [Back to project](../README.md) · [KQL investigation](../investigations/D4-001-kql-authentication-analysis.md)
 
-I ran these queries against Azure Data Explorer's public help cluster, SecurityLogs database, AuthenticationEvents table. This is historical Microsoft practice data, not the Windows SecurityEvent schema or a deployed Sentinel rule. Select each independent query block separately; run the final join as a single block. The original basic filters return all columns, including `password_hash`. I keep those queries unchanged as a record of my tests. For sharing results, use the [projection-only alternative](01-authentication-filtering-safe-output.kql), which omits password hashes. I have not rerun that alternative.
+I ran these queries against Azure Data Explorer's public help cluster, SecurityLogs database, AuthenticationEvents table. This is historical Microsoft practice data, not the Windows SecurityEvent schema or a deployed SIEM rule. Select each independent query block separately; run the final join as a single block. The original basic filters return all columns, including `password_hash`. I keep those queries unchanged as a record of my tests. For sharing results, use the [projection-only alternative](01-authentication-filtering-safe-output.kql), which omits password hashes. I have not rerun that alternative.
 
 | File | Purpose | Observed result |
 |---|---|---|
@@ -15,12 +15,8 @@ I ran these queries against Azure Data Explorer's public help cluster, SecurityL
 
 See [my investigation report](../investigations/D4-001-kql-authentication-analysis.md) for exact queries, screenshots, explanations and limitations. The thresholds are educational, not validated production detection rules.
 
-## Azure lab diagnostic queries (Day 5)
-
-I ran these separately against my Sentinel-enabled workspace, not the public practice cluster. [07-azure-activity-ingestion-checks.kql](07-azure-activity-ingestion-checks.kql) contains the ingestion checks. The queries ran but returned no matching records in the tested windows. They are not detection rules. See [my Sentinel case](../investigations/D5-001-sentinel-deployment-and-ingestion.md).
-
 ## Reuse notes
 
 - Queries 01–06 use the public `AuthenticationEvents` sample schema; adapt fields and validate thresholds before using them with real telemetry.
 - The hourly bins in the guessing and spraying queries can split related events across a boundary. The failure-to-success join can associate a failure with multiple later successes, so the results are hunting leads, not incident counts.
-- Azure diagnostic queries are separate from the sample-data exercises. No live SIEM detection rules have been validated.
+- No live SIEM detection rules have been validated.

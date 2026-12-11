@@ -4,8 +4,8 @@
 
 **Project:** Independent UK-focused SOC learning course and portfolio project  
 **Programme:** MSc Computer Science and Cyber Security, University of Hull  
-**Status:** Days 1–4 complete. Day 5 partially completed and paused; Day 6 planned.  
-**Version:** 0.8  
+**Status:** Days 1–4 complete. Day 5 (Wazuh deployment) planned.  
+**Version:** 0.9  
 **Scope:** Independent of the university's team project
 
 > **Evidence integrity:** I keep examples, sample datasets and unexecuted commands separate from my lab results. I document the source and limitations of my observations and keep sensitive identifiers and raw private logs out of the public repository.
@@ -14,13 +14,13 @@
 
 ## Project direction and platform decision
 
-My goal is to build practical SOC skills for junior security analyst roles in the UK. I completed my original Windows telemetry and KQL learning path. I deployed Sentinel but could not verify log ingestion, so I decided to pause cloud detection testing and use Wazuh as the primary SIEM. I will retain my KQL queries and technical cloud evidence separately.
+My goal is to build practical SOC skills for junior security analyst roles in the UK. I completed my original Windows telemetry and KQL learning path. I chose Wazuh as the primary SIEM for centralised Windows endpoint monitoring. My KQL queries remain a separate practice exercise.
 
-**Selected path:** Windows Security Logs and Sysmon → local event investigations → KQL on Microsoft sample data → partial Sentinel deployment → planned Wazuh agent, manager, indexer and dashboard → tested detection rules → alert investigations and final report.
+**Selected path:** Windows Security Logs and Sysmon → local event investigations → KQL on Microsoft sample data → planned Wazuh agent, manager, indexer and dashboard → tested detection rules → alert investigations and final report.
 
 See the [planned Wazuh architecture](../docs/wazuh-architecture.md). Day 1–4 notes below retain the original learning context.
 
-## Revised ten-lesson roadmap
+## Lab roadmap
 
 | Day | Lesson | Status |
 |---|---|---|
@@ -28,14 +28,13 @@ See the [planned Wazuh architecture](../docs/wazuh-architecture.md). Day 1–4 n
 | 2 | Windows VM, audit policy and Sysmon validation | **Completed** |
 | 3 | Authentication and process investigation | **Completed** |
 | 4 | KQL authentication analysis on Microsoft sample data | **Completed** |
-| 5 | Sentinel deployment and ingestion troubleshooting | **Partial — paused** |
-| 6 | Wazuh deployment and Windows agent integration | Planned |
-| 7 | Custom detection engineering and rule validation | Planned |
-| 8 | Controlled security event simulations | Planned |
-| 9 | Threat hunting and incident response | Planned |
-| 10 | Final investigation and portfolio documentation | Planned |
+| 5 | Wazuh deployment and Windows agent integration | Planned |
+| 6 | Custom detection engineering and rule validation | Planned |
+| 7 | Controlled security event simulations | Planned |
+| 8 | Threat hunting and incident response | Planned |
+| 9 | Final investigation and portfolio documentation | Planned |
 
-I keep planned work separate from completed work. I will review Azure cleanup before starting Day 6.
+I keep planned work separate from completed work. Wazuh deployment is my next stage.
 
 ---
 
@@ -47,7 +46,7 @@ I keep planned work separate from completed work. I will review Azure cleanup be
 
 - Understand a SOC's collect → detect → triage → investigate → respond/escalate → document cycle.
 - Distinguish security events from alerts and confirmed incidents.
-- Explain basic SIEM, Windows telemetry, Sysmon and KQL/Sentinel roles.
+- Explain basic SIEM, Windows telemetry, Sysmon and KQL/Wazuh roles.
 - Observe one genuine existing Windows event using read-only tools; distinguish it from a hypothetical attack scenario.
 - Agree on isolated VM safety boundaries for upcoming safe test activity.
 
@@ -64,7 +63,7 @@ A **Security Operations Centre (SOC)** monitors security-relevant activity, vali
 | Triage | Initial prioritisation and validity assessment of a potential security issue. |
 | False positive | A detection that looks concerning but is benign or not an actual security issue in context. |
 | Telemetry | Operational or security activity data collected from systems and software. |
-| KQL | Kusto Query Language: query language used across Microsoft security/data services, including Sentinel-related investigations. |
+| KQL | Kusto Query Language: query language used across Microsoft security/data services, including security investigations. |
 
 **Hypothetical example, NOT lab evidence:** Eight failed logons within three minutes cause a detection to fire. The repeated failures are *events*; the rule output is an *alert*. The case is not automatically a confirmed incident, because an analyst must examine login source, account, timestamps, failures/successes, legitimate explanations and business context.
 
@@ -73,7 +72,7 @@ A **Security Operations Centre (SOC)** monitors security-relevant activity, vali
 - **Windows Event Viewer:** built-in tool to view Windows logs (e.g., System and Security).
 - **Windows Security Event ID 4625:** commonly represents a failed logon when the relevant audit logging is enabled. Occurrence depends on events and audit configuration.
 - **Sysmon:** Sysinternals service that can record additional process/network telemetry; Event ID 1 is commonly process creation when configured. Scheduled for isolated VM on Day 2.
-- **Microsoft Sentinel:** cloud security analytics/SIEM solution, potentially used for hands-on detection and investigation on Day 5 subject to safe access and costs.
+- **Wazuh:** planned local SIEM for hands-on detection and investigation beginning on Day 5.
 - **Microsoft Defender XDR:** separate Microsoft incident/alert investigation environment; conceptual reference only unless actual licensed access is used.
 - **KQL:** used to filter, summarize and investigate structured log datasets; initial practice will use Microsoft sample data.
 
@@ -87,8 +86,7 @@ Personal Windows 11 host (no intentional test-event generation)
    |
    +-- Browser-based Microsoft KQL demo dataset (Day 4)
    |
-   +-- Separate Azure/Sentinel training environment only if approved
-       access and billing controls are confirmed (Day 5)
+   +-- Dedicated Wazuh Linux VM on private lab network (Day 5, planned)
 ```
 
 - Run test activity in a VM rather than on the personal Windows host.
@@ -105,7 +103,7 @@ My host is a Lenovo Legion with Windows 11, a 13th-generation Intel Core i9, 32 
 
 ### Day 1 practical exercise — completed on actual Windows host
 
-**Evidence classification:** My screenshots show a read-only query of my Windows 11 **host's System log**. These are **not** isolated lab-VM events, not simulated attack events, and not SIEM/Sentinel detections.
+**Evidence classification:** My screenshots show a read-only query of my Windows 11 **host's System log**. These are **not** isolated lab-VM events, not simulated attack events, and not SIEM detections.
 
 **Command 1 — query the five most recent System records and select relevant fields:**
 
@@ -198,7 +196,7 @@ These are reference explanations for revision; the lab findings are documented s
 | D1-05 | Case D1-001 analysis and findings | Documented interpretation of D1-03/D1-04 | Limited to five System events |
 | D1-06 | Isolated Windows test VM | **Not yet created at Day 1 completion** | Subsequently created on Day 2 (not separately screenshot-verified) |
 | D1-07 | Failed-login event simulation | **Not performed** | Day 3 planned |
-| D1-08 | Sentinel/KQL telemetry investigation | **Not performed** | Days 4–5 planned, access-dependent |
+| D1-08 | KQL practice and SIEM telemetry investigation | **Not performed** | Days 4–5 planned, access-dependent |
 
 I keep the original screenshots in my private archive and publish selected copies after checking them for sensitive information.
 
@@ -222,7 +220,7 @@ I keep the original screenshots in my private archive and publish selected copie
 
 **Status:** Completed. I finished the planned technical objectives and recorded the results below.  
 **System:** Dedicated Windows 11 VM named `SOC-WIN11`, managed with VMware Workstation.  
-**Evidence:** My screenshots are in `evidence/day-02/`; setup details without a screenshot or configuration export are noted separately. This is a benign endpoint monitoring lab, not evidence of a detected intrusion or a Microsoft Sentinel deployment.
+**Evidence:** My screenshots are in `evidence/day-02/`; setup details without a screenshot or configuration export are noted separately. This is a benign endpoint monitoring lab, not evidence of a detected intrusion or centralised SIEM deployment.
 
 ## Day 2 objectives and outcomes
 
@@ -406,7 +404,7 @@ Get-Date
 **Procedure:** Run `Start-Process notepad.exe`; query Sysmon Operational for Event ID 1; inspect parent process and image.  
 **Result:** Notepad process creation logged with PowerShell as the parent; hash/command line/process metadata visible.  
 **Disposition:** Expected benign activity. Sysmon operational data collection validated.  
-**Limitations:** Event occurred **before VM clock correction**; not a reliable absolute UTC timestamp. No malicious activity, alert generation, detector rule, Microsoft Sentinel query, or incident response action was observed.
+**Limitations:** Event occurred **before VM clock correction**; not a reliable absolute UTC timestamp. No malicious activity, alert generation, detector rule, centralised SIEM query, or incident response action was observed.
 
 ## Day 2 evidence register
 
@@ -673,8 +671,8 @@ I found a separate 4624 showing SOC-Test in New Logon, matching Logon ID 0x12A9A
 | 3 | Security 4625 | Incorrect password for SOC-Test | Failed |
 | 4 | Security 4624 | Successful local interactive logon | 0x5DE10A |
 | 5 | Security 4624 | Separate successful local interactive logon | 0x12A9A5 |
-| 6 | Sysmon 1 | whoami.exe, parent PID 4464 | 0x12A9A5 |
-| 7 | Sysmon 1 | hostname.exe, parent PID 4464 | 0x12A9A5 |
+| 5 | Sysmon 1 | whoami.exe, parent PID 4464 | 0x12A9A5 |
+| 6 | Sysmon 1 | hostname.exe, parent PID 4464 | 0x12A9A5 |
 
 ```text
 Session 0x5DE10A: three preceding failed logons, then successful logon
@@ -698,7 +696,7 @@ Case D3-001, Windows Security and Sysmon, standard test account SOC-Test. Three 
 
 Technique mapping describes analogous behaviour, not attribution of an attacker or proof of successful detection.
 
-**Limitations:** The cmd.exe test is unverified; Windows 4688 appears in the Event Viewer list but no specific test-process 4688 was correlated. No alert rule, Sentinel ingestion, KQL query or real compromise was tested. I did not revalidate VM isolation settings during this investigation. The recorded activities are distinct sessions, not a continuous attack. No host-wide all-clear is inferred.
+**Limitations:** The cmd.exe test is unverified; Windows 4688 appears in the Event Viewer list but no specific test-process 4688 was correlated. No alert rule, centralised SIEM ingestion, KQL query or real compromise was tested. I did not revalidate VM isolation settings during this investigation. The recorded activities are distinct sessions, not a continuous attack. No host-wide all-clear is inferred.
 
 ## Reference questions and explanations
 
@@ -744,7 +742,7 @@ I left out the Run dialog screenshot and cropped the Event Viewer filter image. 
 # Day 4 — KQL for SOC Analysts
 
 **Status:** Completed.  
-**Environment:** Azure Data Explorer public help cluster, SecurityLogs database. I executed queries on Microsoft's historical practice data, not my Windows VM telemetry or live Sentinel alerts.
+**Environment:** Azure Data Explorer public help cluster, SecurityLogs database. I executed queries on Microsoft's historical practice data, not my Windows VM telemetry or live SIEM alerts.
 
 ## Step 1 — Environment
 
@@ -1006,10 +1004,10 @@ This is a triage lead, not proof of compromise. A failure may join to multiple s
 |---|---:|
 | Failed authentication rows | 2,177 |
 | Maximum failures per username | 22 |
-| Maximum failures per IP | 10 |
-| Repeated-failure groups | 7 |
+| Maximum failures per IP | 9 |
+| Repeated-failure groups | 6 |
 | Multi-account groups | 0 |
-| Failure-to-success groups displayed | 10 |
+| Failure-to-success groups displayed | 9 |
 
 I tested KQL queries, not attacks or deployed SIEM rules. Sample usernames and IPs are not identified as actual attackers. No live detection, production accuracy or compromise has been verified. Public screenshots are resized and colour-quantised, with account headers and password hash values obscured where applicable. Original screenshots remain separate.
 
@@ -1033,102 +1031,15 @@ I tested KQL queries, not attacks or deployed SIEM rules. Sample usernames and I
 
 These are study references, not a record of answers I submitted.
 
-**Outcome:** Day 4 complete. Day 5 began with Sentinel deployment; the outcome is recorded below.
-
+**Outcome:** Day 4 complete. Day 5 is planned: Wazuh deployment and Windows agent integration.
 
 ---
 
-# Day 5 — Microsoft Sentinel deployment and ingestion troubleshooting
+# Day 5 — Wazuh deployment and Windows agent integration
 
-**Status:** Partially completed; cloud detection testing paused.  
-**Scope:** My dedicated Azure lab workspace. I did not connect my Windows VM to Azure.
+**Status:** Planned — not started.
 
-## 1. Deployment
-
-I created a resource group called `rg-soc-lab` and a Log Analytics workspace called `law-soc-lab`. My first attempt to deploy the workspace in UK South was rejected by an Azure regional policy (`RequestDisallowedByAzure`). I checked the allowed regions and deployed the workspace in Italy North instead. I kept the existing resource group and did not change the region restriction.
-
-**D5-01 — Log Analytics workspace created**
-
-![Log Analytics workspace created](../evidence/day-05/D5-01_workspace_created.png)
-
-I added Microsoft Sentinel to the workspace and installed the Windows Security Events and Azure Activity solutions from Content Hub. Installing a solution makes its connectors and templates available; it does not establish that telemetry is being collected or that analytics rules are running.
-
-**D5-02 — Sentinel selected workspace**
-
-![Sentinel selected workspace](../evidence/day-05/D5-02_sentinel_workspace.png)
-
-I configured a small daily ingestion cap as a safeguard. A cap is not an exact spending limit and does not guarantee that every charge is prevented.
-
-## 2. Telemetry collection approach
-
-My original plan was to forward Windows Security and Sysmon events from the isolated Windows guest. I did not install an Azure agent on that guest. The proposed Logs Ingestion API alternative was also blocked at the Entra portal access check (401), so I did not register an application or transfer endpoint logs.
-
-I tried a cloud-only source instead: Azure Activity Logs. I configured `diag-soc-activity` on my student subscription to forward the Administrative category to `law-soc-lab`. I verified the saved destination and category. This was subscription-level logging, not an endpoint collector.
-
-## 3. Source and destination checks
-
-I changed a tag on my lab resource group to generate a harmless management operation. The source Activity Log recorded a successful Write tags operation.
-
-**D5-03 — Successful Write tags operation**
-
-![Successful Write tags operation](../evidence/day-05/D5-03_source_event.png)
-
-I then checked the `AzureActivity` table using KQL. My filtered resource-group query returned no rows. To rule out a restrictive resource-group filter, I counted all records in the workspace within a broader query window.
-
-```kusto
-AzureActivity
-| where TimeGenerated > ago(24h)
-| count
-```
-
-The result was zero. I extended the window to include the original test:
-
-```kusto
-AzureActivity
-| where TimeGenerated > ago(7d)
-| count
-```
-
-**D5-04 — Seven-day AzureActivity count of zero**
-
-![Seven-day AzureActivity count of zero](../evidence/day-05/D5-04_ingestion_zero.png)
-
-This also returned zero. I checked and recreated the diagnostic setting, then tested again. The connector itself showed Not connected, with no last log received.
-
-**D5-05 — Azure Activity connector not connected**
-
-![Azure Activity connector not connected](../evidence/day-05/D5-05_connector_status.png)
-
-The [query file](../queries/07-azure-activity-ingestion-checks.kql) contains the executed diagnostic queries. An empty result is not evidence that there were no security events.
-
-## 4. Policy troubleshooting
-
-I tried the Azure Activity connector's built-in Azure Policy workflow using my lab subscription and workspace. The `SOC-Lab-Azure-Activity` assignment and managed identity role assignments succeeded. Remediation task creation failed with a missing `Microsoft.PolicyInsights` registration error. I subsequently observed that the provider was Registered.
-
-The assignment's compliance state was Not started, with zero evaluated resources and no remediation task. The displayed compliance percentage therefore did not demonstrate successful policy evaluation or log delivery. I did not verify any successful remediation.
-
-I could not establish the root cause of the original ingestion failure. The remediation error is a separate confirmed blocker, not proof of the original cause.
-
-## 5. Outcome and limitations
-
-| Check | Result |
-|---|---|
-| Workspace deployment | Verified |
-| Sentinel enabled | Verified |
-| Azure Activity diagnostic configuration saved | Verified |
-| Source administrative event | Verified |
-| AzureActivity query | Executed; zero rows in the tested windows |
-| Connector status | Not connected |
-| Policy assignment and roles | Created |
-| Policy remediation | Failed; no successful remediation verified |
-| Windows/Sysmon cloud ingestion | Not implemented |
-| Custom Sentinel detection, alert or incident | Not tested |
-
-I decided to pause the cloud investigation and make Wazuh the main SIEM for the next phase. I want to practise continuous Windows monitoring, detection engineering and incident investigation in a local environment I control. My KQL work remains separate, and this case records the Azure deployment and troubleshooting rather than claiming a successful Sentinel detection.
-
-The Azure resources, diagnostic setting and policy assignment still need a scoped cleanup review. No cleanup has been verified. See the [planned architecture](../docs/wazuh-architecture.md).
-
-The embedded images are cropped monochrome copies of my screenshots, with account and subscription identifiers omitted. The original screenshots are kept separately.
+I will deploy a dedicated Linux VM for Wazuh, enrol my existing Windows guest, verify Security and Sysmon event collection and confirm at least one genuine alert before marking this stage complete. See the [planned architecture](../docs/wazuh-architecture.md).
 
 ---
 

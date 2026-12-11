@@ -3,7 +3,7 @@
 [All investigations](README.md) · [Project overview](../README.md) · [Evidence register](../evidence/README.md)
 
 **Status:** Completed.  
-**Environment:** Azure Data Explorer public help cluster, SecurityLogs database. I executed queries on Microsoft's historical practice data, not my Windows VM telemetry or live Sentinel alerts.
+**Environment:** Azure Data Explorer public help cluster, SecurityLogs database. I executed queries on Microsoft's historical practice data, not my Windows VM telemetry or live SIEM alerts.
 
 ## Findings at a glance
 
@@ -296,4 +296,4 @@ I tested KQL queries, not attacks or deployed SIEM rules. Sample usernames and I
 
 These are study references, not a record of answers I submitted.
 
-**Outcome:** Day 4 complete; Day 5 is next, subject to Sentinel access and cost controls.
+**Outcome:** Day 4 complete; Day 5 is next: planned Wazuh deployment and Windows agent integration.

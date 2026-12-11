@@ -42,19 +42,14 @@ The sizing and network design are proposals, not observations. I will check avai
 
 ## Planned validation sequence
 
-1. Verify Azure cleanup and preserve selected evidence.
-2. Create the Linux VM, configure the private network and verify network boundaries.
-3. Install the all-in-one Wazuh stack and verify manager, indexer and dashboard health.
-4. Enrol the Windows agent and verify Security and Sysmon event collection.
-5. Generate harmless local authentication and process events; verify the associated telemetry and alerts.
-6. Write and test custom rules, include benign comparison cases and document detection limitations.
-7. Investigate selected alerts, map supported behaviour to MITRE ATT&CK and write a final evidence-backed report.
+1. Create the Linux VM, configure the private network and verify network boundaries.
+2. Install the all-in-one Wazuh stack and verify manager, indexer and dashboard health.
+3. Enrol the Windows agent and verify Security and Sysmon event collection.
+4. Generate harmless local authentication and process events; verify the associated telemetry and alerts.
+5. Write and test custom rules, include benign comparison cases and document detection limitations.
+6. Investigate selected alerts, map supported behaviour to MITRE ATT&CK and write a final evidence-backed report.
 
-## Azure cleanup boundary
-
-Before leaving the cloud phase, I will review only my own lab configuration: the `SOC-Lab-Azure-Activity` policy assignment and its associated managed identity/role assignments; `diag-soc-activity` and any lab-owned diagnostic settings created by the policy; and the contents of `rg-soc-lab`. After preserving needed evidence, I will remove only confirmed lab-owned resources and check for remaining cost exposure. I will not alter university-wide policies, unrelated subscriptions or shared resources. Cleanup is planned, not confirmed.
-
-The Microsoft KQL practice queries remain independent of the Wazuh deployment. I have not implemented a Wazuh-to-Sentinel integration.
+The KQL practice queries use a separate Microsoft sample dataset; they are not Wazuh rules or live endpoint telemetry.
 
 ## Reference
 
