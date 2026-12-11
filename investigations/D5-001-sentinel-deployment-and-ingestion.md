@@ -1,7 +1,13 @@
 # D5-001 — Microsoft Sentinel deployment and ingestion troubleshooting
 
+[All investigations](README.md) · [Project overview](../README.md) · [Evidence register](../evidence/README.md)
+
 **Status:** Partially completed; cloud detection testing paused.  
 **Scope:** My dedicated Azure lab workspace. I did not connect my Windows VM to Azure.
+
+## Findings at a glance
+
+I deployed the workspace and verified an Azure Activity event at its source, but the destination queries returned zero records and the connector remained disconnected. Policy remediation also failed. The root cause of the ingestion problem is unresolved; no cloud detection or incident was verified.
 
 ## 1. Deployment
 

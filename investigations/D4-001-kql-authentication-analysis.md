@@ -1,7 +1,13 @@
 # D4-001 — KQL authentication analysis
 
+[All investigations](README.md) · [Project overview](../README.md) · [Evidence register](../evidence/README.md)
+
 **Status:** Completed.  
 **Environment:** Azure Data Explorer public help cluster, SecurityLogs database. I executed queries on Microsoft's historical practice data, not my Windows VM telemetry or live Sentinel alerts.
+
+## Findings at a glance
+
+I counted 2,177 failed authentication rows in the practice dataset. Seven groups matched my repeated-failure threshold, no groups matched my multi-account threshold and the correlation query displayed ten failure-to-success groups. I used these results to practise hunting logic, not to establish confirmed attacks. The tested queries are available in the [KQL library](../queries/README.md).
 
 ## Step 1 — Environment
 

@@ -1,5 +1,7 @@
 # SOC Detection & Incident Response Lab — Master Notebook
 
+[Project overview](../README.md) · [Investigation reports](../investigations/README.md) · [Evidence register](../evidence/README.md) · [Query library](../queries/README.md)
+
 **Project:** Independent UK-focused SOC learning course and portfolio project  
 **Programme:** MSc Computer Science and Cyber Security, University of Hull  
 **Status:** Days 1–4 complete. Day 5 partially completed and paused; Day 6 planned.  

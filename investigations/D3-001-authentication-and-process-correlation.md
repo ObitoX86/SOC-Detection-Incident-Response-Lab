@@ -1,8 +1,14 @@
 # D3-001 — Local authentication and process correlation
 
+[All investigations](README.md) · [Project overview](../README.md) · [Evidence register](../evidence/README.md)
+
 **Status:** Completed.  
 **Case:** D3-001 — local authentication and endpoint activity, authorised simulation.  
 **Scope:** Dedicated SOC-WIN11 Windows 11 VMware guest; no real attacker, no automated SIEM alert, no confirmed compromise. All event records below were actually collected in the lab. Original screenshots remain separate; public copies selectively obscure local identifiers or crop the Event Viewer dialog.
+
+## Findings at a glance
+
+I recorded three failed logons (4625) and a subsequent successful logon (4624). In a separate successful session I matched two Sysmon Event ID 1 records to the Security log using Logon ID `0x12A9A5`. The initial Sysmon query was empty; broadening the filter returned the process records. I could not verify the `cmd.exe` event. This was a controlled test, not a confirmed incident.
 
 ## Objectives
 - Verify readiness, create a least-privilege local test account and collect real failed/successful authentication records.

@@ -1,5 +1,7 @@
 # D1-001 — Baseline Windows System log triage
 
+[All investigations](README.md) · [Project overview](../README.md) · [Evidence register](../evidence/README.md)
+
 **Status:** Educational triage closed; **no incident established**.  
 **Environment:** My personal Windows host (not the SOC VM).  
 **Method:** Read-only `Get-WinEvent` query, five recent System channel records.

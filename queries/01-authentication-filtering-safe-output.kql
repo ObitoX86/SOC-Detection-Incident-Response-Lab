@@ -1,0 +1,15 @@
+// Sharing-friendly variant of 01-authentication-filtering.kql.
+// Added explicit projection to omit password_hash.
+// Not rerun; original tested queries are retained separately.
+// Run each block separately.
+
+AuthenticationEvents
+| where result == "Failed Login"
+| project timestamp, username, src_ip, hostname, result
+| take 10
+
+AuthenticationEvents
+| where result == "Failed Login"
+    and hostname == "MAIL-SERVER01"
+| project timestamp, username, src_ip, hostname, result
+| take 10

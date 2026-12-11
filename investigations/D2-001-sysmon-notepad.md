@@ -1,5 +1,7 @@
 # D2-001 — Sysmon process telemetry validation
 
+[All investigations](README.md) · [Project overview](../README.md) · [Evidence register](../evidence/README.md)
+
 **Status:** Validated benign process-event collection, **not** threat detection.  
 **Environment:** `SOC-WIN11` isolated Windows 11 guest in VMware Workstation.  
 
